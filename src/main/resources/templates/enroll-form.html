@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Enroll in a Course</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<nav class="navbar">
+		<a class="navbar-brand" href="/">Course Registration System</a> <a
+			href="/course-form">Add Course</a> <a href="/courses">View
+			Courses</a> <a href="/enroll-form">Enroll Student</a> <a
+			href="/enrollments">View Enrollments</a>
+	</nav>
+
+	<div class="container">
+		<h2 class="page-title">Enroll in a Course</h2>
+
+		<div class="alert alert-success" th:if="${successMSG}"
+			th:text="${successMSG}"></div>
+		<div class="alert alert-error" th:if="${errorMSG}"
+			th:text="${errorMSG}"></div>
+
+		<div class="form-card">
+			<form action="/enroll" method="post">
+
+				<div class="form-group">
+					<label>Full Name</label> <input type="text" name="name" required
+						placeholder="e.g. Rahul Sharma">
+				</div>
+
+				<div class="form-group">
+					<label>Email Address</label> <input type="email" name="email"
+						required placeholder="e.g. rahul@email.com">
+				</div>
+
+				<div class="form-group">
+					<label>Select Course</label>
+					<!-- Value is course ID (Long), not course name -->
+					<select name="courseId" required>
+						<option value="">-- Select a Course --</option>
+						<option th:each="c : ${courses}" th:value="${c.id}"
+							th:text="${c.courseName + ' — ' + c.duration + ' — ₹' + c.fee}">
+						</option>
+					</select>
+				</div>
+
+				<button type="submit" class="btn btn-primary">Enroll Now</button>
+
+			</form>
+		</div>
+	</div>
+</body>
+</html>

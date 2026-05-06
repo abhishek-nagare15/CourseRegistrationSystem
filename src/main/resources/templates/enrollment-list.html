@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Enrolled Students</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	<nav class="navbar">
+		<a class="navbar-brand" href="/">Course Registration System</a> <a
+			href="/course-form">Add Course</a> <a href="/courses">View
+			Courses</a> <a href="/enroll-form">Enroll Student</a> <a
+			href="/enrollments">View Enrollments</a>
+	</nav>
+
+	<div class="container">
+		<h2 class="page-title">Enrolled Students</h2>
+
+		<div class="table-wrapper">
+			<table>
+				<tr>
+					<th>Name</th>
+					<th>Email</th>
+					<th>Course</th>
+					<th>Instructor</th>
+				</tr>
+
+				<tr th:each="e : ${enrollments}">
+					<td th:text="${e.name}"></td>
+					<td th:text="${e.email}"></td>
+					<td th:text="${e.course != null ? e.course.courseName : 'N/A'}"></td>
+					<td th:text="${e.course != null ? e.course.instructor : 'N/A'}"></td>
+				</tr>
+
+				<tr th:if="${#lists.isEmpty(enrollments)}">
+					<td colspan="4" style="color: #888; padding: 20px;">No
+						enrollments yet.</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</body>
+</html>
